@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>مدينة المستقبل</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800&display=swap">
 <style>
 :root{--ink:#20385a;--soft:#4c6482;--glass:#fbfbf7f2;--line:#a9bfcd;--teal:#1f7480;--gold:#f0c77a;--ok:#1d7a5f;--no:#a8485a}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}.ui,.ui *{touch-action:pan-y}#marks button{touch-action:none}
 body{color-scheme:light;background:#a9cbd8;color:var(--ink);font:700 17px/1.5 Tajawal,Tahoma,sans-serif;user-select:none;-webkit-user-select:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none}
@@ -564,6 +564,8 @@ theme((()=>{let i=0;try{i=+localStorage.getItem('madinah-th')||0}catch(e){}retur
 setMe(SV.ch);powAll(1);gifts();shad();
 if(VIEW){document.documentElement.classList.add('view');mode='lobby';cs=99;show();addEventListener('message',e=>{if(e.source==parent&&e.data?.mj&&Array.isArray(e.data.L)){VGO=e.data.go;roster(e.data.L)}})}
 else{$('start').disabled=false;const m=SV.on&&SV.p&&!SV.e;$('start').textContent=m?'أكملي الرحلة':'ابدئي الرحلة';$('again').hidden=!m}
+/* منع تكبير الصفحة بإصبعين: كان يُخرج الأزرار عن شاشة الآيباد ولا يمكن إرجاعها */
+['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
 requestAnimationFrame(frame);
 // للتجربة فقط
 if(location.hostname=="localhost")window.mj={SV:()=>SV,mode:()=>mode,set:(p,b)=>{SV.p=p;SV.b=b||[0,1,2,3,4].slice(0,p%6);SV.gf=Object.keys(GF).slice(0,p/6|0);SV.Q=QS.map((_,i)=>i).slice((p/6|0)*5+p%6);SV.on=1;clearT();clrM();wipe();wipeFly();cellO.forEach(c=>c.visible=false);offFin();card(0,0,0,0);gifts();powAll(1);lastA=null;$('slots').innerHTML='';over(1)},skip:()=>{if(FT)FT.s=1e6},step:(n=1,dt=.033)=>{for(let i=0;i<n;i++)step(T0+=dt,dt)},ask:(i,q)=>{busy=i;if(q!=null)SV.Q=[q,...SV.Q.filter(x=>x!=q)];clrM();wipeFly();ask();askCam(1)},fly,giftPick,finale,roster,theme,toLobby,Q:QS,view:v=>VGO=v,items:()=>items.filter(o=>o.userData.it).map(o=>{const v=o.position.clone().project(xc),i=o.userData.it;return{t:i.s,i:i.i,x:(v.x+1)/2*innerWidth,y:(1-v.y)/2*innerHeight}}),info:()=>({...R.info.render,ql}),tri:()=>{let r={},Y=0;S.traverseVisible(m=>{if(m.isMesh&&m.geometry.attributes.position)Y+=(m.geometry.index?.count??m.geometry.attributes.position.count)/3*(m.count??1)});r.all=Y|0;S.children.concat(CITY.children).forEach((o,k)=>{let n=0;o.traverse(m=>{if(m.geometry?.attributes?.position)n+=(m.geometry.index?.count??m.geometry.attributes.position.count)/3*(m.count??1)});if(n>4000)r[k]=n|0});return r}};
